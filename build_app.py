@@ -40,7 +40,7 @@ r('</body></html>', '''<script>
 (A / 'index.html').write_text(s)
 (A / 'manifest.webmanifest').write_text(json.dumps({
     'id': './', 'name': 'Volpe Ronin', 'short_name': 'Volpe Ronin', 'lang': 'it', 'description': "Gioco d'azione: una volpe samurai contro ondate di demoni.",
-    'start_url': './', 'scope': './', 'display': 'standalone', 'orientation': 'portrait', 'background_color': '#5f1522', 'theme_color': '#5f1522', 'categories': ['games'],
+    'start_url': './', 'scope': './', 'display': 'standalone', 'orientation': 'any', 'background_color': '#5f1522', 'theme_color': '#5f1522', 'categories': ['games'],
     'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png'}, {'src': 'icon-maskable.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, ensure_ascii=False, indent=1))
 files = ['index.html', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable.png'] + [f'fonts/{f}.woff2' for f in ('potta-one', 'zen-500', 'zen-700', 'zen-900')]
 v = hashlib.sha256(b''.join((A / f).read_bytes() for f in files)).hexdigest()[:10]
